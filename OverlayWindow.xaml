@@ -1,0 +1,79 @@
+<Window x:Class="LyricsTP.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="LyricsTP" Width="700" Height="180" MinWidth="410" MinHeight="154"
+        WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True"
+        Background="Transparent" Topmost="True" ShowInTaskbar="False" ShowActivated="False"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" FontFamily="Segoe UI Variable Text, Segoe UI">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="#FFF8FAFC" />
+            <Setter Property="Background" Value="#FF2B343C" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="10,5" />
+            <Setter Property="Margin" Value="3,0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Surface" Background="{TemplateBinding Background}" CornerRadius="5"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Surface" Property="Opacity" Value="0.8" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Border x:Name="EditSurface" Background="#EB171E25" BorderBrush="#FF465560"
+                BorderThickness="1" CornerRadius="12" Visibility="Collapsed" />
+
+        <StackPanel x:Name="Captions" VerticalAlignment="Center" Margin="24,12" IsHitTestVisible="False">
+            <TextBlock x:Name="CurrentLine" Foreground="#FFFFFEFA" FontSize="32" FontWeight="SemiBold"
+                       TextAlignment="Center" TextWrapping="Wrap" />
+            <TextBlock x:Name="NextLine" Foreground="#FFE0E8EC" FontSize="20"
+                       TextAlignment="Center" TextWrapping="Wrap" Margin="0,3,0,0" />
+        </StackPanel>
+
+        <Grid x:Name="EditControls" Visibility="Collapsed">
+            <Border VerticalAlignment="Top" Background="#FF202932" CornerRadius="11,11,0,0"
+                    Padding="12,6" MouseLeftButtonDown="DragOverlay" Cursor="SizeAll">
+                <DockPanel LastChildFill="True">
+                    <Button DockPanel.Dock="Right" Content="Lock" Background="#FFBCEBD6" Foreground="#FF142921"
+                            Click="LockClicked" ToolTip="Turn click-through on" />
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0">
+                        <Button Content="−" Click="DelayLyrics" ToolTip="Show lyrics ¼ second later" AutomationProperties.Name="Delay lyrics" />
+                        <TextBlock x:Name="OffsetLabel" Foreground="#FFD8E3E8" MinWidth="56" VerticalAlignment="Center" TextAlignment="Center" />
+                        <Button Content="+" Click="AdvanceLyrics" ToolTip="Show lyrics ¼ second earlier" AutomationProperties.Name="Advance lyrics" />
+                    </StackPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="A−" Click="SmallerText" ToolTip="Smaller text" />
+                        <Button Content="A+" Click="LargerText" ToolTip="Larger text" />
+                    </StackPanel>
+                    <TextBlock Text="LyricsTP" Foreground="#FFF3FAF7" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </DockPanel>
+            </Border>
+
+            <TextBlock x:Name="TrackLabel" Foreground="#FFB1BFC9" TextTrimming="CharacterEllipsis"
+                       Margin="14,0,42,10" VerticalAlignment="Bottom" IsHitTestVisible="False" />
+            <Thumb Width="32" Height="30" Margin="0,0,1,1" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                   Cursor="SizeNWSE" DragDelta="ResizeOverlay" ToolTip="Resize overlay">
+                <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb">
+                        <Grid Background="Transparent">
+                            <Path HorizontalAlignment="Center" VerticalAlignment="Center" Data="M 1,10 L 10,1 M 6,10 L 10,6"
+                                  Stroke="#FFB1BFC9" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                        </Grid>
+                    </ControlTemplate>
+                </Thumb.Template>
+            </Thumb>
+        </Grid>
+    </Grid>
+</Window>
