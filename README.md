@@ -1,37 +1,33 @@
 # LyricsTP
 
-LyricsTP shows timed lyrics over your Windows desktop while music plays in the Spotify desktop app. It reads the active track and playback position from Windows media controls and sends the track details to LRCLIB to look up timestamped lyrics. No Spotify API key is needed.
+A Windows overlay that follows the song playing in Spotify desktop. It reads the playback position from Windows media controls and looks up timestamped lyrics through LRCLIB.
 
-## Use the overlay
+## Run
 
-1. Open `LyricsTP.exe` and play a song in Spotify desktop.
-2. Press **Ctrl+Alt+L** to unlock the overlay. You can also double-click the LyricsTP icon in the notification area or choose **Move and resize** from its menu.
-3. Drag the top bar to move it or drag the bottom-right corner to resize it. **A−** and **A+** adjust text size. **−** delays the lyrics and **+** advances them, in 0.25-second steps.
-4. Click **Lock** or press **Ctrl+Alt+L** again. When locked, the overlay passes clicks to the app underneath it.
-
-Press **Ctrl+Alt+H** to hide or show the overlay. You can also hide, show, or quit it from the notification-area menu. The app saves its position, size, text size, and timing offset locally.
-
-## Build from source
-
-Build with the .NET 10 SDK on Windows.
+Install the .NET 10 SDK on Windows, then run from the repository root.
 
 ```powershell
 dotnet run --project LyricsTP.csproj
 ```
 
-Preview with sample lyrics, independent of Spotify and LRCLIB.
+To try the overlay with sample lyrics and no Spotify session:
 
 ```powershell
 dotnet run --project LyricsTP.csproj -- --demo
 ```
 
-## Publish a shareable executable
+**Ctrl+Alt+L** switches between moving the overlay and letting clicks pass through. **Ctrl+Alt+H** hides or shows it. When unlocked, drag the edge to resize, use **A− / A+** to adjust text size, or use **− / +** to change lyric timing in quarter-second steps.
 
-The Windows x64 release bundles its .NET runtime. Share only `bin/share/win-x64/LyricsTP.exe`.
+## Implementation
+
+[`SpotifyPlayback.cs`](SpotifyPlayback.cs) reads the active Spotify session. [`Lyrics.cs`](Lyrics.cs) matches the song against LRCLIB and parses the timed lines. A binary search selects the last line at or before the current playback position, so seeking works in either direction.
+
+The lookup sends track metadata to LRCLIB. No Spotify API key is needed. Tracks with no timed lyrics may have nothing to display.
+
+## Build a Windows executable
 
 ```powershell
-dotnet publish LyricsTP.csproj -c Release -r win-x64 --self-contained true `
-  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
-  -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false `
-  -o bin/share/win-x64
+dotnet publish LyricsTP.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o bin/share/win-x64
 ```
+
+The file to share is `bin/share/win-x64/LyricsTP.exe`.
